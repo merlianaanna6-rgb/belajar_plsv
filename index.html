@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATHLEARN | Persamaan Linear Satu Variabel</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--cyan:#06b6d4;--ink:#1e293b;--muted:#64748b;--bg:#f4f7fc;--line:#e2e8f0;--green:#16a34a;--orange:#f59e0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#172554,#1d4ed8 65%,#0891b2);color:white;padding:22px max(5vw,20px) 30px}
+.top{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;font-size:20px;letter-spacing:.5px}.brand span{color:#67e8f9}.top small{opacity:.85}.hero{max-width:1150px;margin:28px auto 0;display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:8px 0 14px}.hero p{max-width:620px;color:#dbeafe}.pill{display:inline-block;border:1px solid #ffffff55;border-radius:30px;padding:5px 12px;font-size:12px}.hero-card{background:#ffffff18;border:1px solid #ffffff45;border-radius:22px;padding:25px;text-align:center;backdrop-filter:blur(6px)}.hero-card .equation{font-size:38px;font-weight:800;letter-spacing:3px;color:#fff}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 4px 15px #0f172a0a}.navinner{max-width:1150px;margin:auto;display:flex;gap:5px;overflow:auto;padding:9px 15px}.navinner button{white-space:nowrap;border:0;background:transparent;color:#475569;padding:10px 13px;border-radius:10px;cursor:pointer;font-weight:650}.navinner button.active,.navinner button:hover{background:#dbeafe;color:#1d4ed8}
+main{max-width:1150px;margin:28px auto;padding:0 18px 60px}.page{display:none}.page.active{display:block}.section-head{margin-bottom:20px}.eyebrow{color:var(--blue);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1.2px}.section-head h2{font-size:28px;margin:4px 0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 5px 18px #0f172a08}.card h3{margin:5px 0 8px}.icon{font-size:25px}.wide{grid-column:1/-1}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.callout{background:#eff6ff;border-left:4px solid var(--blue);padding:14px 17px;border-radius:9px;margin:14px 0}.math{font-size:23px;font-weight:800;color:#1d4ed8;letter-spacing:.5px}.btn{border:0;border-radius:10px;padding:11px 17px;background:var(--blue);color:#fff;font-weight:750;cursor:pointer}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#e2e8f0;color:#1e293b}.btn.green{background:var(--green)}.btn:disabled{opacity:.45;cursor:not-allowed}input,select{padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;max-width:100%}.step{display:flex;gap:12px;margin:12px 0;align-items:flex-start}.num{background:#dbeafe;color:#1d4ed8;border-radius:50%;width:29px;height:29px;display:grid;place-items:center;font-weight:800;flex:none}.question{padding:18px 0;border-bottom:1px solid var(--line)}.option{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer}.option:hover{background:#f8fafc}.option input{margin-right:8px}.feedback{margin-top:10px;padding:12px;border-radius:9px;display:none}.good{background:#dcfce7;color:#166534}.bad{background:#fee2e2;color:#991b1b}.progress{height:9px;background:#e2e8f0;border-radius:10px;overflow:hidden}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#06b6d4);transition:.3s}.footer{text-align:center;color:#94a3b8;padding:25px;font-size:13px}
+.balance{background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:16px;text-align:center;margin-top:12px}.panrow{display:flex;justify-content:space-around;gap:12px}.pan{background:#dbeafe;border:2px solid #60a5fa;border-radius:12px;padding:10px;min-width:100px;font-weight:800}.game-choice{display:block;width:100%;text-align:left;margin:8px 0;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:12px;cursor:pointer}.game-choice:hover{border-color:#2563eb;background:#eff6ff}.game-choice:disabled{opacity:.7;cursor:default}.hint{background:#fffbeb;border-left:4px solid #f59e0b;padding:12px;border-radius:8px;margin:10px 0}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero-card{display:none}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.hero h1{font-size:34px}}@media(max-width:480px){.grid{grid-template-columns:1fr}.card{padding:17px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">MATH<span>LEARN</span> ✦</div><small>Media Pembelajaran Matematika · SMP/MTs</small></div>
+ <div class="hero"><div><span class="pill">KELAS VII · ALJABAR</span><h1>Persamaan Linear<br>Satu Variabel</h1><p>Belajar memahami persamaan, menemukan nilai variabel, dan menyelesaikan masalah sehari-hari dengan cara yang menyenangkan.</p><button class="btn" onclick="showPage('tujuan')">Mulai belajar&nbsp; →</button></div><div class="hero-card"><div style="font-size:12px;opacity:.8">TANTANGAN HARI INI</div><div class="equation">2x + 4 = 12</div><div style="opacity:.9">Berapa nilai x?</div></div></div>
+</header>
+<nav><div class="navinner">
+<button class="active" data-page="beranda" onclick="showPage('beranda')">⌂ Beranda</button>
+<button data-page="tujuan" onclick="showPage('tujuan')">◎ Tujuan</button>
+<button data-page="materi" onclick="showPage('materi')">▤ Materi</button>
+<button data-page="eksplorasi" onclick="showPage('eksplorasi')">⚖ Eksplorasi</button>
+<button data-page="contoh" onclick="showPage('contoh')">✎ Contoh soal</button>
+<button data-page="latihan" onclick="showPage('latihan')">♧ Latihan</button>
+<button data-page="evaluasi" onclick="showPage('evaluasi')">★ Evaluasi</button>
+<button data-page="game" onclick="showPage('game')">🎮 Game</button>
+<button data-page="dashboard" onclick="showPage('dashboard')">▥ Dashboard</button>
+<button data-page="profil" onclick="showPage('profil')">ⓘ Tentang</button>
+</div></nav>
+<main>
+<section id="beranda" class="page active">
+ <div class="section-head"><div class="eyebrow">Selamat datang</div><h2>Siap menjadi penjelajah aljabar?</h2><p class="muted">Ikuti alur belajar berikut. Pelajari konsep, coba simulasi, lalu uji pemahamanmu.</p></div>
+ <div class="grid">
+  <div class="card"><div class="icon">📘</div><h3>1. Pahami konsep</h3><p class="muted">Kenali pengertian, bentuk umum, variabel, koefisien, dan konstanta.</p><button class="btn secondary" onclick="showPage('materi')">Pelajari materi</button></div>
+  <div class="card"><div class="icon">⚖️</div><h3>2. Coba eksplorasi</h3><p class="muted">Temukan nilai x dengan menjaga kedua ruas persamaan tetap seimbang.</p><button class="btn secondary" onclick="showPage('eksplorasi')">Mulai eksplorasi</button></div>
+  <div class="card"><div class="icon">🎯</div><h3>3. Uji kemampuan</h3><p class="muted">Kerjakan latihan dan evaluasi untuk mengetahui pemahamanmu.</p><button class="btn secondary" onclick="showPage('latihan')">Kerjakan latihan</button></div>
+  <div class="card wide"><h3>Progres belajarmu</h3><div class="progress"><div id="overallProgress"></div></div><p class="muted" id="progressText">0 dari 3 tahap selesai: materi, latihan, dan evaluasi.</p></div>
+ </div>
+</section>
+<section id="tujuan" class="page">
+ <div class="section-head"><div class="eyebrow">Orientasi pembelajaran</div><h2>Tujuan Pembelajaran</h2><p class="muted">Setelah mengikuti pembelajaran, peserta didik diharapkan mampu:</p></div>
+ <div class="card"><div class="step"><span class="num">1</span><div>Mengidentifikasi ciri-ciri persamaan linear satu variabel.</div></div><div class="step"><span class="num">2</span><div>Menentukan variabel, koefisien, konstanta, dan suku pada PLSV.</div></div><div class="step"><span class="num">3</span><div>Menentukan penyelesaian PLSV menggunakan sifat kesetaraan.</div></div><div class="step"><span class="num">4</span><div>Menyelesaikan masalah kontekstual yang berkaitan dengan PLSV.</div></div></div>
+ <div class="callout"><b>Pertanyaan pemantik:</b> Jika tiga buku memiliki harga yang sama dan total harganya Rp24.000, bagaimana menentukan harga satu buku?</div>
+ <button class="btn" onclick="showPage('materi')">Lanjut ke materi →</button>
+</section>
+<section id="materi" class="page">
+ <div class="section-head"><div class="eyebrow">Bagian 01</div><h2>Mengenal PLSV</h2><p class="muted">Pahami ide dasar sebelum menyelesaikan persamaan.</p></div>
+ <div class="card"><h3>Apa itu Persamaan Linear Satu Variabel?</h3><p>Persamaan Linear Satu Variabel (PLSV) adalah kalimat terbuka yang dihubungkan tanda sama dengan (=), memiliki tepat satu variabel, dan pangkat tertinggi variabelnya satu.</p><div class="callout"><div class="math">ax + b = c</div><small>a, b, dan c adalah bilangan; a ≠ 0, sedangkan x adalah variabel.</small></div></div>
+ <div class="grid" style="margin-top:16px">
+  <div class="card"><div class="icon">🔤</div><h3>Variabel</h3><p>Simbol untuk menyatakan nilai yang belum diketahui, misalnya <b>x</b> pada 3x + 2 = 11.</p></div>
+  <div class="card"><div class="icon">✖️</div><h3>Koefisien</h3><p>Bilangan yang mengalikan variabel. Pada 3x + 2 = 11, koefisien x adalah <b>3</b>.</p></div>
+  <div class="card"><div class="icon">🔢</div><h3>Konstanta</h3><p>Bilangan tanpa variabel. Pada 3x + 2 = 11, konstanta yang tampak adalah <b>2 dan 11</b>.</p></div>
+ </div>
+ <div class="two" style="margin-top:16px"><div class="card"><h3>Contoh PLSV</h3><p class="math">2x + 5 = 13</p><p class="muted">Satu variabel, pangkat x adalah satu, dan memiliki tanda sama dengan.</p></div><div class="card"><h3>Bukan PLSV</h3><p class="math">x² + 3 = 7</p><p class="muted">Bukan PLSV karena pangkat variabelnya dua.</p></div></div>
+ <div class="callout"><b>Ingat!</b> Persamaan berbeda dengan pertidaksamaan. PLSV menggunakan tanda sama dengan (=), bukan tanda lebih dari atau kurang dari.</div>
+ <button class="btn" onclick="markDone('materi');showPage('eksplorasi')">Saya memahami materi →</button>
+</section>
+<section id="eksplorasi" class="page">
+ <div class="section-head"><div class="eyebrow">Bagian 02</div><h2>Eksplorasi keseimbangan persamaan</h2><p class="muted">Bayangkan tanda sama dengan seperti timbangan. Apa pun yang dilakukan pada satu ruas harus dilakukan juga pada ruas lainnya.</p></div>
+ <div class="two"><div class="card"><h3>Simulasi: x + a = b</h3><p>Atur nilai a dan b, kemudian cari nilai x.</p><label>Nilai a</label><br><input id="aVal" type="number" value="4" style="width:100%;margin:6px 0 12px"><label>Nilai b</label><br><input id="bVal" type="number" value="13" style="width:100%;margin:6px 0 15px"><button class="btn" onclick="solveExplore()">Tampilkan penyelesaian</button><div id="exploreResult" class="callout" style="display:none"></div></div>
+ <div class="card"><h3>Prinsip kesetaraan</h3><div style="display:flex;justify-content:space-around;align-items:center;font-size:28px;margin:20px 0"><span>⚖️</span><span>=</span><span>⚖️</span></div><p>Jika kedua ruas dikurangi bilangan yang sama, kesetaraan tetap terjaga.</p><p class="math">x + 4 = 13</p><p class="math">x + 4 − 4 = 13 − 4</p><p class="math">x = 9</p></div></div>
+<div class="card" style="margin-top:16px"><h3>🔍 Coba timbangan interaktif</h3><p>Masukkan nilai x dan bilangan yang ditambahkan. Kedua ruas harus tetap setara.</p><div class="two"><div><label>Nilai x</label><input id="balX" type="number" value="5" style="width:100%"></div><div><label>Bilangan yang ditambahkan</label><input id="balA" type="number" value="3" style="width:100%"></div></div><button class="btn" onclick="showBalance()">Lihat keseimbangan</button><div id="balanceVisual" class="callout" style="display:none"></div></div>
+</section>
+<section id="contoh" class="page">
+ <div class="section-head"><div class="eyebrow">Bagian 03</div><h2>Contoh soal dan pembahasan</h2></div>
+ <div class="card"><h3>Soal 1</h3><p>Tentukan nilai x dari persamaan <b>3x + 5 = 20</b>.</p>
+ <div class="step"><span class="num">1</span><div>Kurangi kedua ruas dengan 5.<div class="math">3x + 5 − 5 = 20 − 5</div></div></div>
+ <div class="step"><span class="num">2</span><div>Sederhanakan.<div class="math">3x = 15</div></div></div>
+ <div class="step"><span class="num">3</span><div>Bagi kedua ruas dengan 3.<div class="math">x = 15 ÷ 3 = 5</div></div></div>
+ <div class="callout"><b>Pemeriksaan:</b> 3(5) + 5 = 15 + 5 = 20. Jadi, <b>x = 5</b> benar.</div></div>
+ <div class="card" style="margin-top:16px"><h3>Soal 2 · Masalah kontekstual</h3><p>Uang Rani setelah membeli pensil seharga Rp4.000 tersisa Rp11.000. Berapa uang Rani mula-mula?</p><p>Misalkan uang mula-mula = x (dalam ribuan rupiah).</p><div class="math">x − 4 = 11</div><p>Tambahkan 4 pada kedua ruas: x = 11 + 4 = 15.</p><div class="callout">Jadi, uang Rani mula-mula adalah <b>Rp15.000</b>.</div></div>
+</section>
+<section id="latihan" class="page">
+ <div class="section-head"><div class="eyebrow">Bagian 04</div><h2>Latihan interaktif</h2><p class="muted">Pilih satu jawaban untuk setiap soal, lalu periksa hasilnya.</p></div>
+ <div class="card"><div id="practiceQuestions"></div><button class="btn" onclick="gradePractice()">Periksa jawaban</button><div id="practiceResult" class="callout" style="display:none"></div></div>
+</section>
+<section id="evaluasi" class="page">
+ <div class="section-head"><div class="eyebrow">Bagian 05</div><h2>Evaluasi pembelajaran</h2><p class="muted">Kerjakan tes akhir berikut secara mandiri.</p></div>
+ <div class="card"><div id="examQuestions"></div><button class="btn green" onclick="gradeExam()">Selesaikan evaluasi</button><div id="examResult" class="callout" style="display:none"></div></div>
+</section>
+<section id="game" class="page"><div class="section-head"><div class="eyebrow">Misi matematika</div><h2>Petualangan PLSV</h2><p class="muted">Pilih level dan kumpulkan bintang dengan menjawab tantangan.</p></div><div class="grid"><div class="card"><div class="icon">🌱</div><h3>Level 1 · Pemula</h3><p class="muted">Persamaan satu langkah.</p><button class="btn" onclick="startGame(0)">Mulai level</button></div><div class="card"><div class="icon">🚀</div><h3>Level 2 · Penjelajah</h3><p class="muted">Persamaan dua langkah.</p><button class="btn" onclick="startGame(1)">Mulai level</button></div><div class="card"><div class="icon">🏆</div><h3>Level 3 · Ahli</h3><p class="muted">Persamaan lebih menantang.</p><button class="btn" onclick="startGame(2)">Mulai level</button></div></div><div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 id="gameTitle">Pilih level untuk memulai</h3><b>⭐ <span id="starCount">0</span> bintang</b></div><div id="gameArea"><p class="muted">Jawaban benar memperoleh 1 bintang.</p></div></div></section>
+<section id="dashboard" class="page"><div class="section-head"><div class="eyebrow">Ringkasan belajar</div><h2>Dashboard perkembangan</h2></div><div class="grid"><div class="card"><div class="icon">⭐</div><h3><span id="dashStars">0</span> bintang</h3><p class="muted">Dari permainan.</p></div><div class="card"><div class="icon">📚</div><h3 id="dashStages">0/3</h3><p class="muted">Tahap selesai.</p></div><div class="card"><div class="icon">🎯</div><h3 id="dashScore">Belum ada</h3><p class="muted">Skor evaluasi.</p></div><div class="card wide"><h3>Checklist pembelajaran</h3><p id="dashChecklist">Materi, latihan, dan evaluasi belum diselesaikan.</p><button class="btn secondary" onclick="showPage('materi')">Lanjutkan belajar</button></div></div><div class="callout">Catatan: progres tersimpan selama sesi browser berlangsung. Penyimpanan permanen lintas perangkat memerlukan backend dan database.</div></section>
+<section id="profil" class="page">
+ <div class="section-head"><div class="eyebrow">Tentang media</div><h2>MATHLEARN</h2></div>
+ <div class="card"><h3>Media Pembelajaran Persamaan Linear Satu Variabel</h3><p>Website pembelajaran mandiri untuk membantu peserta didik memahami konsep PLSV melalui materi ringkas, simulasi, contoh penyelesaian, latihan, dan evaluasi.</p><p><b>Sasaran:</b> Peserta didik SMP/MTs kelas VII.</p><p><b>Materi:</b> Aljabar – Persamaan Linear Satu Variabel.</p><p><b>Petunjuk penggunaan:</b> Gunakan menu navigasi untuk berpindah halaman. Kerjakan latihan setelah mempelajari materi. Hasil latihan ditampilkan langsung pada perangkat.</p><div class="callout">Catatan pengembangan: versi ini berjalan secara mandiri di browser dan belum menggunakan database atau sistem akun. Progres tersimpan selama halaman dibuka.</div></div>
+</section>
+</main>
+<div class="footer">MATHLEARN · Belajar matematika selangkah demi selangkah</div>
+<script>
+const done={materi:false,latihan:false,evaluasi:false};
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navinner button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+function markDone(k){done[k]=true;updateProgress()}
+function updateProgress(){let n=Object.values(done).filter(Boolean).length;document.getElementById('overallProgress').style.width=(n/3*100)+'%';document.getElementById('progressText').textContent=n+' dari 3 tahap selesai: materi, latihan, dan evaluasi.';let a=document.getElementById('dashStages');if(a)a.textContent=n+'/3';let b=document.getElementById('dashStars');if(b)b.textContent=stars;let c=document.getElementById('dashScore');if(c)c.textContent=lastExam===null?'Belum ada':lastExam+'/100';let d=document.getElementById('dashChecklist');if(d)d.textContent=['materi','latihan','evaluasi'].map(k=>(done[k]?'✅ ':'⬜ ')+k).join(' · ')}
+function solveExplore(){let a=Number(document.getElementById('aVal').value),b=Number(document.getElementById('bVal').value),r=document.getElementById('exploreResult');r.style.display='block';if(!Number.isFinite(a)||!Number.isFinite(b)){r.textContent='Masukkan bilangan yang valid.';return}r.innerHTML=`Persamaan: x + (${a}) = ${b}<br>Kurangi kedua ruas dengan ${a}.<br><b>x = ${b} − (${a}) = ${b-a}</b>`}
+const practice=[
+{q:'Nilai x dari x + 7 = 12 adalah ...',o:['3','5','7','19'],a:1,e:'Kurangi kedua ruas dengan 7: x = 12 − 7 = 5.'},
+{q:'Pada 4x + 3 = 15, koefisien x adalah ...',o:['3','4','15','x'],a:1,e:'Koefisien adalah bilangan pengali variabel, yaitu 4.'},
+{q:'Manakah yang merupakan PLSV?',o:['x² + 1 = 5','2x + 3 = 9','x + y = 8','3 > 2'],a:1,e:'2x + 3 = 9 memiliki satu variabel berpangkat satu.'},
+{q:'Penyelesaian dari 5x = 30 adalah ...',o:['5','6','25','35'],a:1,e:'Bagi kedua ruas dengan 5, sehingga x = 6.'},
+{q:'Jika 2x − 4 = 10, nilai x adalah ...',o:['3','5','7','14'],a:2,e:'Tambahkan 4: 2x = 14. Bagi 2: x = 7.'}
+];
+const exam=[
+{q:'Nilai x dari 3x + 6 = 21 adalah ...',o:['3','5','7','9'],a:1,e:'3x = 21 − 6 = 15, sehingga x = 5.'},
+{q:'Bentuk umum PLSV dapat ditulis ...',o:['ax + b = c, a ≠ 0','ax² + b = 0','x + y = 4','a + b + c'],a:0,e:'Bentuk umum PLSV adalah ax + b = c dengan a tidak sama dengan nol.'},
+{q:'Penyelesaian 4x − 8 = 12 adalah ...',o:['1','4','5','8'],a:2,e:'4x = 20, maka x = 5.'},
+{q:'Jika x/3 = 7, nilai x adalah ...',o:['4','10','18','21'],a:3,e:'Kalikan kedua ruas dengan 3: x = 21.'},
+{q:'Tiga kali suatu bilangan dikurangi 2 sama dengan 13. Persamaannya ...',o:['3x + 2 = 13','3x − 2 = 13','x − 3 = 13','2x − 3 = 13'],a:1,e:'Tiga kali bilangan adalah 3x, dikurangi 2, sama dengan 13.'},
+{q:'Penyelesaian 2(x + 3) = 16 adalah ...',o:['2','5','8','10'],a:1,e:'2x + 6 = 16, jadi 2x = 10 dan x = 5.'},
+{q:'Bilangan yang jika ditambah 9 menghasilkan 20 adalah ...',o:['9','11','20','29'],a:1,e:'x + 9 = 20, sehingga x = 11.'},
+{q:'Pada 7x + 2 = 30, konstanta di ruas kiri adalah ...',o:['7','x','2','30'],a:2,e:'Konstanta adalah suku tanpa variabel, yaitu 2.'},
+{q:'Pernyataan yang benar tentang persamaan setara adalah ...',o:['Hanya ruas kiri yang boleh diubah','Kedua ruas diberi operasi yang sama','Variabel harus dihilangkan','Tanda sama dengan dihapus'],a:1,e:'Operasi yang sama pada kedua ruas mempertahankan kesetaraan.'},
+{q:'Penyelesaian 6 − x = 2 adalah ...',o:['−4','2','4','8'],a:2,e:'Kurangi 6 dari kedua ruas: −x = −4, sehingga x = 4.'}
+];
+function renderQuestions(id,data,prefix){document.getElementById(id).innerHTML=data.map((q,i)=>`<div class="question"><b>${i+1}. ${q.q}</b>${q.o.map((v,j)=>`<label class="option"><input type="radio" name="${prefix}${i}" value="${j}">${String.fromCharCode(65+j)}. ${v}</label>`).join('')}<div class="feedback" id="${prefix}fb${i}"></div></div>`).join('')}
+renderQuestions('practiceQuestions',practice,'p');renderQuestions('examQuestions',exam,'e');
+function grade(data,prefix,resultId,isExam){let score=0,answered=0;data.forEach((q,i)=>{let selected=document.querySelector(`input[name="${prefix}${i}"]:checked`),fb=document.getElementById(`${prefix}fb${i}`);fb.style.display='block';if(selected){answered++;if(Number(selected.value)===q.a){score++;fb.className='feedback good';fb.textContent='Benar! '+q.e}else{fb.className='feedback bad';fb.textContent='Belum tepat. '+q.e}}else{fb.className='feedback bad';fb.textContent='Belum dijawab. '+q.e}});let pct=Math.round(score/data.length*100),r=document.getElementById(resultId);r.style.display='block';r.innerHTML=`<b>Hasil: ${score} dari ${data.length} benar (${pct}/100).</b><br>${answered} soal dijawab. ${pct>=80?'Sangat baik! Pertahankan pemahamanmu.':pct>=60?'Cukup baik. Pelajari kembali soal yang belum tepat.':'Tetap semangat. Baca kembali materi dan coba lagi.'}`;if(isExam){lastExam=pct;markDone('evaluasi')}else markDone('latihan');updateProgress();r.scrollIntoView({behavior:'smooth',block:'center'})}
+function gradePractice(){grade(practice,'p','practiceResult',false)}function gradeExam(){grade(exam,'e','examResult',true)}
+
+let stars=0,lastExam=null,gameLevel=0,gameIndex=0,gameScore=0;
+function showBalance(){let x=Number(document.getElementById('balX').value),a=Number(document.getElementById('balA').value),v=document.getElementById('balanceVisual');v.style.display='block';v.innerHTML=`<div class="panrow"><div class="pan">Ruas kiri<br>${x} + ${a}</div><div style="font-size:28px">⚖️</div><div class="pan">Ruas kanan<br>${x+a}</div></div><p>Kedua ruas bernilai <b>${x+a}</b>. Menambahkan bilangan yang sama pada kedua ruas menjaga kesetaraan.</p>`}
+const gameSets=[
+[{q:'x + 6 = 14. Nilai x?',o:['6','8','20'],a:1,h:'Kurangi kedua ruas dengan 6.',e:'x = 14 − 6 = 8.'},{q:'x − 5 = 9. Nilai x?',o:['4','14','45'],a:1,h:'Tambahkan 5 pada kedua ruas.',e:'x = 9 + 5 = 14.'},{q:'4x = 28. Nilai x?',o:['6','7','8'],a:1,h:'Bagi kedua ruas dengan 4.',e:'x = 28 ÷ 4 = 7.'}],
+[{q:'2x + 3 = 13. Nilai x?',o:['4','5','8'],a:1,h:'Kurangi 3, lalu bagi 2.',e:'2x = 10, jadi x = 5.'},{q:'5x − 4 = 16. Nilai x?',o:['3','4','5'],a:1,h:'Tambahkan 4, lalu bagi 5.',e:'5x = 20, jadi x = 4.'},{q:'3x + 7 = 25. Nilai x?',o:['5','6','7'],a:1,h:'Kurangi 7, lalu bagi 3.',e:'3x = 18, jadi x = 6.'}],
+[{q:'2(x + 4) = 18. Nilai x?',o:['4','5','6'],a:1,h:'Bagi kedua ruas dengan 2.',e:'x + 4 = 9, jadi x = 5.'},{q:'3x + 2 = 23. Nilai x?',o:['5','7','9'],a:1,h:'Kurangi 2, lalu bagi 3.',e:'3x = 21, jadi x = 7.'},{q:'4 − 2x = −8. Nilai x?',o:['4','6','8'],a:1,h:'Kurangi 4, lalu bagi −2.',e:'−2x = −12, jadi x = 6.'}]
+];
+function startGame(l){gameLevel=l;gameIndex=0;gameScore=0;document.getElementById('gameTitle').textContent=['Level 1 · Pemula','Level 2 · Penjelajah','Level 3 · Ahli'][l];renderGame()}
+function renderGame(){let area=document.getElementById('gameArea');if(gameIndex>=gameSets[gameLevel].length){area.innerHTML=`<div class="callout"><h3>🎉 Level selesai!</h3><p>Skor level: ${gameScore}/3</p><button class="btn" onclick="startGame(${Math.min(gameLevel+1,2)})" ${gameLevel===2?'disabled':''}>Level berikutnya</button></div>`;return}let q=gameSets[gameLevel][gameIndex];area.innerHTML=`<p class="muted">Tantangan ${gameIndex+1} dari 3 · Skor ${gameScore}</p><div class="progress"><div style="width:${gameIndex/3*100}%"></div></div><h3>${q.q}</h3>${q.o.map((v,i)=>`<button class="game-choice" onclick="answerGame(${i})">${String.fromCharCode(65+i)}. ${v}</button>`).join('')}<button class="btn secondary" onclick="hintGame()">💡 Petunjuk</button><div id="gameFeedback"></div>`}
+function hintGame(){document.getElementById('gameFeedback').innerHTML=`<div class="hint">Petunjuk: ${gameSets[gameLevel][gameIndex].h}</div>`}
+function answerGame(choice){let q=gameSets[gameLevel][gameIndex],f=document.getElementById('gameFeedback');document.querySelectorAll('.game-choice').forEach(b=>b.disabled=true);if(choice===q.a){gameScore++;stars++;document.getElementById('starCount').textContent=stars;f.innerHTML=`<div class="feedback good" style="display:block">Benar! ⭐ +1 bintang. ${q.e}</div>`}else f.innerHTML=`<div class="feedback bad" style="display:block">Belum tepat. ${q.e}</div>`;let b=document.createElement('button');b.className='btn';b.style.marginTop='10px';b.textContent=gameIndex===2?'Lihat hasil level':'Soal berikutnya';b.onclick=()=>{gameIndex++;renderGame();updateProgress()};f.appendChild(b);updateProgress()}
+
+</script>
+</body></html>
